@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alianzas No Tradicionales · Seguros Bolívar 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --v:#2E7D32; --vl:#E8F5E9; --vm:#43A047; --v2:#1B5E20;
+  --a:#E65100; --al:#FFF3E0; --am:#FB8C00;
+  --r:#C62828; --rl:#FFEBEE; --rm:#EF5350;
+  --az:#1565C0; --azl:#E3F2FD; --azm:#1E88E5;
+  --g50:#FAFAF9; --g100:#F5F4F1; --g150:#EEEDEA; --g200:#E4E2DC;
+  --g300:#C8C5BC; --g400:#9E9A90; --g500:#6B6760; --g700:#3A3834; --g900:#1A1917;
+  --w:#FFFFFF;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'Outfit',system-ui,sans-serif;
+  --s1:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --s2:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);
+  --s3:0 12px 40px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--g100);color:var(--g900);min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--w);border-bottom:1px solid var(--g200);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:var(--s1);}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--vm) 0%,var(--v2) 100%);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(46,125,50,.35);}
+.brand-mark svg{width:22px;height:22px;}
+.brand-name{font-size:15px;font-weight:700;color:var(--g900);letter-spacing:-.02em;line-height:1.1;}
+.brand-sub{font-size:11px;color:var(--g400);font-weight:400;letter-spacing:.01em;}
+.tbdiv{width:1px;height:24px;background:var(--g200);}
+.topbar-r{display:flex;align-items:center;gap:28px;}
+.legend{display:flex;gap:20px;}
+.li{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--g500);font-weight:500;}
+.lpill{width:22px;height:6px;border-radius:3px;}
+.tdate{font-size:11px;color:var(--g400);font-weight:400;}
+
+/* ── PAGE ── */
+.page{max-width:1380px;margin:0 auto;padding:44px 48px 100px;}
+
+/* ── PAGE HEADER ── */
+.phdr{margin-bottom:36px;display:flex;align-items:flex-end;justify-content:space-between;}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vm);margin-bottom:8px;}
+.eyebrow-line{width:20px;height:1.5px;background:var(--vm);border-radius:1px;}
+.ptitle{font-family:var(--fd);font-size:36px;font-weight:600;color:var(--g900);line-height:1.05;margin-bottom:8px;}
+.psub{font-size:13.5px;color:var(--g500);line-height:1.7;max-width:480px;font-weight:400;}
+.phdr-stat{text-align:right;}
+.stat-big{font-family:var(--fd);font-size:52px;color:var(--g200);line-height:1;font-weight:600;letter-spacing:-.03em;}
+.stat-lbl{font-size:11px;color:var(--g400);font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+
+/* ── KPI ROW ── */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px;}
+.kpi{background:var(--w);border:1px solid var(--g200);border-radius:16px;padding:20px 22px;transition:box-shadow .2s,transform .2s;position:relative;overflow:hidden;}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g200);border-radius:16px 16px 0 0;}
+.kpi.ok::before{background:linear-gradient(90deg,var(--vm),var(--v));}
+.kpi.warn::before{background:linear-gradient(90deg,var(--am),var(--a));}
+.kpi.crit::before{background:linear-gradient(90deg,var(--rm),var(--r));}
+.kpi.info::before{background:linear-gradient(90deg,var(--azm),var(--az));}
+.kpi.feat::before{background:linear-gradient(90deg,var(--vm),var(--v2));}
+.kpi:hover{box-shadow:var(--s2);transform:translateY(-2px);}
+.kpi-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.kpi-icon.ok{background:var(--vl);}
+.kpi-icon.warn{background:var(--al);}
+.kpi-icon.crit{background:var(--rl);}
+.kpi-icon.info{background:var(--azl);}
+.kpi-icon.feat{background:linear-gradient(135deg,var(--vm),var(--v2));}
+.kpi-icon svg{width:18px;height:18px;}
+.klbl{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--g400);margin-bottom:6px;}
+.kval{font-family:var(--fd);font-size:34px;font-weight:600;line-height:1;color:var(--g900);}
+.kval.ok{color:var(--v);}
+.kval.warn{color:var(--a);}
+.kval.crit{color:var(--r);}
+.kval.info{color:var(--az);}
+.kval.sm{font-size:18px;padding-top:5px;line-height:1.25;}
+.ksub{font-size:11px;color:var(--g400);margin-top:5px;font-weight:400;}
+
+/* ── INSIGHT ── */
+.insight{background:linear-gradient(135deg,#F0F7F0 0%,#E8F5E9 100%);border:1px solid #C8E6C9;border-left:4px solid var(--vm);border-radius:0 14px 14px 0;padding:16px 22px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px;font-size:13.5px;color:var(--g700);line-height:1.6;}
+.iicon{width:32px;height:32px;flex-shrink:0;background:var(--vm);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;box-shadow:0 2px 8px rgba(67,160,71,.3);}
+.iicon svg{width:16px;height:16px;}
+.insight strong{color:var(--v2);font-weight:700;}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:1fr 304px;gap:22px;align-items:start;}
+.rcol{display:flex;flex-direction:column;gap:18px;}
+
+/* ── SECTION HDR ── */
+.shdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.stitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g400);}
+.scnt{font-size:11.5px;color:var(--g400);font-weight:500;background:var(--g150);padding:3px 10px;border-radius:20px;}
+
+/* ── FILTERS ── */
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+.fbtn{font-size:12px;font-weight:600;padding:6px 16px;border-radius:22px;border:1.5px solid var(--g200);background:var(--w);color:var(--g500);cursor:pointer;transition:all .15s;font-family:var(--fb);display:flex;align-items:center;gap:6px;}
+.fbtn:hover{background:var(--g150);border-color:var(--g300);color:var(--g700);}
+.fbtn.on{background:var(--g900);border-color:var(--g900);color:white;}
+.fbtn svg{width:12px;height:12px;opacity:.7;}
+
+/* ── PHASE LEGEND ── */
+.pleg{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;background:var(--w);border:1px solid var(--g200);border-radius:10px;}
+.plit{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--g500);font-weight:500;}
+.pldot{width:10px;height:10px;border-radius:3px;}
+
+/* ── CARDS ── */
+.cards{display:flex;flex-direction:column;gap:10px;}
+.acard{background:var(--w);border:1px solid var(--g200);border-radius:18px;overflow:hidden;transition:box-shadow .2s,transform .2s;position:relative;opacity:0;animation:fu .4s ease both;}
+.acard:hover{box-shadow:var(--s2);transform:translateY(-1px);}
+.acard.ok  {border-left:5px solid var(--vm);}
+.acard.warn{border-left:5px solid var(--am);}
+.acard.crit{border-left:5px solid var(--rm);}
+.acard.crit .amain{background:linear-gradient(to right,rgba(198,40,40,.02),transparent);}
+.acard.crit::after{content:'!';position:absolute;top:12px;right:14px;width:20px;height:20px;background:var(--rm);color:white;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;}
+
+.amain{display:grid;grid-template-columns:220px 1fr 96px 150px 168px;align-items:center;gap:18px;padding:16px 20px;cursor:pointer;user-select:none;}
+
+/* NAME CELL */
+.acell-name{display:flex;align-items:center;gap:12px;}
+.alogo{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:white;}
+.alogo.ok  {background:linear-gradient(135deg,var(--vm),var(--v2));box-shadow:0 3px 10px rgba(46,125,50,.3);}
+.alogo.warn{background:linear-gradient(135deg,var(--am),var(--a));box-shadow:0 3px 10px rgba(230,81,0,.25);}
+.alogo.crit{background:linear-gradient(135deg,var(--rm),var(--r));box-shadow:0 3px 10px rgba(198,40,40,.25);}
+.alogo svg{width:22px;height:22px;}
+.aname{font-size:14.5px;font-weight:700;color:var(--g900);line-height:1.15;letter-spacing:-.01em;}
+.afase{font-size:11px;color:var(--g400);margin-top:2px;font-weight:500;}
+.vel{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;margin-top:5px;padding:2px 7px;border-radius:8px;}
+.vel.vup{background:#E8F5E9;color:var(--v);}
+.vel.vmid{background:#FFF3E0;color:var(--a);}
+.vel.vdn{background:#FFEBEE;color:var(--r);}
+
+/* PROGRESS */
+.swrap{display:flex;flex-direction:column;gap:7px;}
+.steps{display:flex;gap:3px;align-items:center;}
+.step{height:6px;flex:1;border-radius:4px;background:var(--g150);transition:background .3s;}
+.step.done{background:var(--vm);}
+.slbls{display:flex;justify-content:space-between;}
+.slbl{font-size:9px;color:var(--g400);font-weight:500;}
+
+/* PCT RING */
+.pct-cell{text-align:center;position:relative;}
+.pct-ring{width:60px;height:60px;margin:0 auto;}
+.pct-ring svg{transform:rotate(-90deg);}
+.pct-ring-bg{fill:none;stroke:var(--g150);stroke-width:5;}
+.pct-ring-fill{fill:none;stroke-width:5;stroke-linecap:round;}
+.pct-ring-ok   .pct-ring-fill{stroke:var(--vm);}
+.pct-ring-warn .pct-ring-fill{stroke:var(--am);}
+.pct-ring-crit .pct-ring-fill{stroke:var(--rm);}
+.pct-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--fd);font-size:13px;font-weight:600;line-height:1;color:var(--g900);}
+
+/* STATUS */
+.sbadge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 12px;border-radius:22px;letter-spacing:.01em;}
+.sbadge.ok  {background:var(--vl);color:var(--v);}
+.sbadge.warn{background:var(--al);color:var(--a);}
+.sbadge.crit{background:var(--rl);color:var(--r);}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.sdot.ok  {background:var(--vm);}
+.sdot.warn{background:var(--am);}
+.sdot.crit{background:var(--rm);}
+.rtag{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:.06em;margin-top:7px;}
+.rtag svg{width:10px;height:10px;flex-shrink:0;}
+.rtag.comercial  {background:#FFF3E0;color:var(--a);}
+.rtag.regulatorio{background:var(--rl);color:var(--r);}
+.rtag.operativo  {background:var(--azl);color:var(--az);}
+.rtag.tecnologico{background:var(--vl);color:var(--v);}
+
+/* HITO */
+.hcol{}
+.hbadge{display:inline-flex;align-items:center;gap:5px;background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:5px 10px;margin-bottom:5px;max-width:100%;}
+.hbadge svg{width:12px;height:12px;color:var(--g400);flex-shrink:0;}
+.hname{font-size:11px;font-weight:600;color:var(--g700);line-height:1.3;}
+.hdate{font-size:10px;color:var(--g400);margin-top:4px;display:flex;align-items:center;gap:4px;}
+.hdate svg{width:11px;height:11px;}
+
+/* EXPAND */
+.xarr{position:absolute;bottom:10px;right:16px;width:24px;height:24px;border-radius:50%;background:var(--g150);display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.xarr svg{width:12px;height:12px;transition:transform .25s;}
+.xarr.open{background:var(--g200);}
+.xarr.open svg{transform:rotate(180deg);}
+
+/* DETAIL */
+.adetail{display:none;padding:18px 22px 20px;border-top:1px dashed var(--g200);background:var(--g50);grid-template-columns:repeat(3,1fr);gap:16px;}
+.adetail.open{display:grid;animation:fi .2s ease;}
+.ditem{background:var(--w);border:1px solid var(--g200);border-radius:12px;padding:12px 14px;}
+.ditem.wide{grid-column:1/-1;}
+.dicon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.dicon svg{width:14px;height:14px;}
+.dicon.resp{background:#E3F2FD;}
+.dicon.blk{background:#FFEBEE;}
+.dicon.prox{background:#E8F5E9;}
+.dicon.obs{background:#FFF3E0;}
+.dlbl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--g400);margin-bottom:5px;}
+.dval{font-size:12.5px;color:var(--g700);line-height:1.5;}
+.obsbox{font-size:12px;color:var(--g500);line-height:1.55;font-style:italic;border-left:3px solid var(--g300);padding-left:10px;margin-top:4px;}
+
+/* SIDE CARDS */
+.scard{background:var(--w);border:1px solid var(--g200);border-radius:18px;padding:20px 22px;box-shadow:var(--s1);}
+.sidtitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g400);margin-bottom:16px;display:flex;align-items:center;gap:7px;}
+.sidtitle svg{width:13px;height:13px;color:var(--g300);}
+
+/* RANKING */
+.rrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--g150);}
+.rrow:last-child{border-bottom:none;}
+.rn{font-size:10px;font-weight:800;color:var(--g300);width:16px;text-align:right;flex-shrink:0;}
+.rn.top{color:var(--vm);}
+.rname{font-size:12.5px;font-weight:600;color:var(--g800);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rbwrap{width:56px;height:5px;background:var(--g150);border-radius:3px;overflow:hidden;flex-shrink:0;}
+.rbar{height:100%;border-radius:3px;}
+.rbar.ok  {background:linear-gradient(90deg,var(--vm),var(--v));}
+.rbar.warn{background:linear-gradient(90deg,var(--am),var(--a));}
+.rbar.crit{background:linear-gradient(90deg,var(--rm),var(--r));}
+.rpct{font-size:11px;font-weight:700;color:var(--g600);width:32px;text-align:right;flex-shrink:0;}
+
+/* RISK GRID */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.ritem{background:var(--g50);border:1px solid var(--g200);border-radius:12px;padding:12px 14px;transition:box-shadow .15s;}
+.ritem:hover{box-shadow:var(--s1);}
+.ritem-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.ritem-icon svg{width:14px;height:14px;}
+.rtype{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g400);margin-bottom:3px;}
+.rcnt{font-family:var(--fd);font-size:26px;color:var(--g900);font-weight:600;line-height:1;}
+.rmbar{height:3px;background:var(--g200);border-radius:2px;margin-top:8px;overflow:hidden;}
+.rmfill{height:100%;border-radius:2px;}
+
+/* PHASE DIST */
+.pdist{display:flex;flex-direction:column;gap:12px;}
+.prow{display:flex;align-items:center;gap:10px;}
+.pico{width:26px;height:26px;border-radius:7px;background:var(--g150);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pico svg{width:13px;height:13px;}
+.pname{font-size:12px;font-weight:600;color:var(--g700);flex:1;}
+.pbwrap{width:56px;height:5px;background:var(--g150);border-radius:3px;overflow:hidden;}
+.pbar{height:100%;border-radius:3px;background:var(--g700);}
+.pcnt{font-size:12px;font-weight:700;color:var(--g600);width:16px;text-align:right;}
+
+/* BADGE ACTUALIZADO */
+.update-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;background:#E3F2FD;color:var(--az);text-transform:uppercase;letter-spacing:.05em;margin-left:6px;vertical-align:middle;}
+
+/* ANIM */
+@keyframes fu{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+.a1{animation:fu .5s ease both;}
+.a2{animation:fu .5s .08s ease both;}
+.a3{animation:fu .5s .15s ease both;}
+.a4{animation:fu .5s .22s ease both;}
+.a5{animation:fu .5s .30s ease both;}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+  .layout{grid-template-columns:1fr;}
+  .rcol{display:grid;grid-template-columns:repeat(3,1fr);}
+  .kpi-row{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:800px){
+  .page{padding:24px 20px 60px;}
+  .topbar{padding:0 20px;}
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .amain{grid-template-columns:1fr 1fr;row-gap:12px;}
+  .adetail{grid-template-columns:1fr 1fr;}
+  .rcol{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+        <polyline points="3 7 12 12 21 7"/>
+        <line x1="12" y1="12" x2="12" y2="22"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Seguros Bolívar</div>
+      <div class="brand-sub">Alianzas No Tradicionales</div>
+    </div>
+    <div class="tbdiv"></div>
+    <div class="tdate" style="font-size:12px;color:var(--g500);">Portafolio 2026</div>
+  </div>
+  <div class="topbar-r">
+    <div class="legend">
+      <div class="li"><div class="lpill" style="background:linear-gradient(90deg,var(--vm),var(--v))"></div>En línea</div>
+      <div class="li"><div class="lpill" style="background:linear-gradient(90deg,var(--am),var(--a))"></div>En riesgo</div>
+      <div class="li"><div class="lpill" style="background:linear-gradient(90deg,var(--rm),var(--r))"></div>Crítico</div>
+    </div>
+    <div class="tdate">Actualizado: 05 mayo 2026</div>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<main class="page">
+
+  <!-- HEADER -->
+  <div class="phdr a1">
+    <div class="phdr-left">
+      <div class="eyebrow"><div class="eyebrow-line"></div>Portafolio Estratégico · 2026</div>
+      <h1 class="ptitle">Seguimiento de Alianzas</h1>
+      <p class="psub">Vista ejecutiva del estado actual del portafolio. Haz clic en cada alianza para ver responsable, bloqueador y próximo paso.</p>
+    </div>
+    <div class="phdr-stat">
+      <div class="stat-big">8</div>
+      <div class="stat-lbl">Alianzas activas</div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row a2">
+    <div class="kpi ok">
+      <div class="kpi-icon ok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--v)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="klbl">En línea</div>
+      <div class="kval ok">1</div>
+      <div class="ksub">13% del portafolio</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-icon warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="klbl">En riesgo</div>
+      <div class="kval warn">5</div>
+      <div class="ksub">Requieren seguimiento</div>
+    </div>
+    <div class="kpi crit">
+      <div class="kpi-icon crit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--r)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="klbl">Críticas</div>
+      <div class="kval crit">2</div>
+      <div class="ksub">Acción inmediata</div>
+    </div>
+    <div class="kpi info">
+      <div class="kpi-icon info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--az)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="klbl">Avance promedio</div>
+      <div class="kval info">31%</div>
+      <div class="ksub">Portafolio completo</div>
+    </div>
+    <div class="kpi feat">
+      <div class="kpi-icon feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="klbl">Próximo hito</div>
+      <div class="kval sm" style="color:white;">INCOMM · NDA</div>
+      <div class="ksub" style="color:rgba(255,255,255,.65);">05 may 2026</div>
+    </div>
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="insight a3">
+    <div class="iicon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <div>
+      <strong>Punto Red completó su Go Live</strong> — primera alianza en alcanzar implementación total (10/10 etapas).
+      El 87% del portafolio restante sigue bloqueado en fases tempranas.
+      Hitos críticos esta semana: <strong>INCOMM NDA (05 may)</strong>, <strong>Rappi y PriceSmart recaudo (07 may)</strong> e <strong>INCOMM caso de negocio (12 may)</strong>.
+    </div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+    <!-- LEFT -->
+    <div class="lcol a4">
+      <div class="shdr"><span class="stitle">Filtrar por fase o estado</span></div>
+      <div class="filters">
+        <button class="fbtn on" onclick="applyFilter('all',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Todos (8)
+        </button>
+        <button class="fbtn" onclick="applyFilter('exploracion',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Exploración (2)
+        </button>
+        <button class="fbtn" onclick="applyFilter('negociacion',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Negociación (5)
+        </button>
+        <button class="fbtn" onclick="applyFilter('implementacion',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Implementación (1)
+        </button>
+        <button class="fbtn" onclick="applyFilter('crit',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Críticos (2)
+        </button>
+        <button class="fbtn" onclick="applyFilter('warn',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          En riesgo (5)
+        </button>
+      </div>
+
+      <div class="pleg">
+        <div class="plit"><div class="pldot" style="background:var(--vm)"></div>Etapa completada</div>
+        <div class="plit"><div class="pldot" style="background:var(--g200)"></div>No iniciada</div>
+        <div class="plit">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--g400)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Hito próximo
+        </div>
+      </div>
+
+      <div class="shdr">
+        <span class="stitle">Alianzas · haz clic para ver detalle</span>
+        <span class="scnt" id="cnt">8 alianzas</span>
+      </div>
+
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="rcol a5">
+      <div class="scard">
+        <div class="sidtitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+          Ranking por avance
+        </div>
+        <div id="rank"></div>
+      </div>
+      <div class="scard">
+        <div class="sidtitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Concentración de riesgos
+        </div>
+        <div class="rgrid" id="risks"></div>
+      </div>
+      <div class="scard">
+        <div class="sidtitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Distribución por fase
+        </div>
+        <div class="pdist" id="phases"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const D = [
+  {
+    n:"Punto Red", abbr:"PR", fase:"Implementación", fk:"implementacion",
+    st:"ok", pct:100, vel:"alta",
+    p:[1,1,1,1,1,1,1,1,1,1],
+    hito:"✅ Go Live completado", hfecha:"23 abr 2026",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"Sin bloqueos — puesta en marcha completada",
+    prox:"Monitoreo de primeras ventas y escalamiento",
+    riesgo:"operativo",
+    obs:"Primera alianza en completar las 10 etapas del proceso. Go Live ejecutado el 23 abr 2026. En fase de seguimiento post-lanzamiento."
+  },
+  {
+    n:"CAFAM", abbr:"CF", fase:"Negociación", fk:"negociacion",
+    st:"warn", pct:38, vel:"media",
+    p:[1,1,0,0,0,0,0,0,0,0],
+    hito:"Gestión NDA y contratos", hfecha:"10 mar 2026",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"NDA y documentos de codificación de producto pendientes",
+    prox:"Cerrar modelo de negocio y avanzar contrato NDA",
+    riesgo:"regulatorio",
+    obs:"Se está haciendo gestión de contratos y documentos de codificación de producto."
+  },
+  {
+    n:"Olímpica", abbr:"OL", fase:"Negociación", fk:"negociacion",
+    st:"warn", pct:20, vel:"baja",
+    p:[1,1,0,0,0,0,0,0,0,0],
+    hito:"Entrega Modelo de Negocio", hfecha:"24 abr 2026",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"Modelo de negocio no entregado",
+    prox:"Entregar y validar modelo de negocio con Olímpica",
+    riesgo:"comercial",
+    obs:"Pendiente entrega modelo de negocio."
+  },
+  {
+    n:"Farmatodo", abbr:"FT", fase:"Exploración", fk:"exploracion",
+    st:"crit", pct:15, vel:"baja",
+    p:[1,1,0,0,0,0,0,0,0,0],
+    hito:"Confirmación cita Marketing", hfecha:"Sin confirmar",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"Punto Red sigue sin confirmar cita con equipo de Marketing de Farmatodo",
+    prox:"Confirmar reunión con equipo de Marketing",
+    riesgo:"comercial",
+    obs:"Punto Red sigue sin confirmar cita con equipo de Marketing. Alianza bloqueada por intermediario."
+  },
+  {
+    n:"OXXO", abbr:"OX", fase:"Negociación", fk:"negociacion",
+    st:"warn", pct:20, vel:"media",
+    p:[1,1,0,0,0,0,0,0,0,0],
+    hito:"Inicio negociación puntos de venta", hfecha:"13 feb 2026",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"Pendiente entrega base de datos de tiendas",
+    prox:"Recibir BD de tiendas para avanzar proceso de negociación",
+    riesgo:"operativo",
+    obs:"Confirmado para iniciar proceso de negociación de puntos de venta, pendiente entrega de BD tiendas."
+  },
+  {
+    n:"Rappi", abbr:"RA", fase:"Negociación", fk:"negociacion",
+    st:"warn", pct:25, vel:"alta",
+    p:[1,1,0,0,0,0,0,0,0,0],
+    hito:"Definición Modelo Recaudo", hfecha:"07 may 2026",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"Modelo de negocio y definición de recaudo pendientes",
+    prox:"Definición Modelo Recaudo 07-may-26",
+    riesgo:"tecnologico",
+    obs:"Confirmado Piloto en tiendas Turbo para validar intención de compra. Definición Modelo Recaudo programada para 07-05-26."
+  },
+  {
+    n:"PriceSmart", abbr:"PS", fase:"Negociación", fk:"negociacion",
+    st:"warn", pct:20, vel:"media",
+    p:[1,1,0,0,0,0,0,0,0,0],
+    hito:"Definición Modelo Recaudo", hfecha:"07 may 2026",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"Modelo de negocio y definición de recaudo pendientes",
+    prox:"Definición Modelo Recaudo 07-may-26",
+    riesgo:"comercial",
+    obs:"Pendiente entrega modelo de negocio y Definición Modelo Recaudo programada para 07-05-26."
+  },
+  {
+    n:"INCOMM - POSA", abbr:"IC", fase:"Exploración", fk:"exploracion",
+    st:"crit", pct:20, vel:"baja",
+    p:[1,1,0,0,0,0,0,0,0,0],
+    hito:"NDA + reunión caso de negocio", hfecha:"12 may 2026",
+    resp:"Equipo Alianzas Bolívar",
+    blk:"NDA no firmado — entrega pendiente 05 may 2026",
+    prox:"Entrega NDA 05-may-26 · Reunión caso de negocio 12-may-26",
+    riesgo:"regulatorio",
+    obs:"Pendiente entrega de NDA (05-05-26) y reunión de caso de negocio (12-05-26)."
+  }
+];
+
+const SL = ["Contexto","Oferta","Mod. Neg.","NDA","Codificación","Diseño","Recaudo","Desarrollo","Capacitación","Go Live"];
+const RL = {operativo:"Operativo", comercial:"Comercial", regulatorio:"Regulatorio", tecnologico:"Tecnológico"};
+const SLB = {ok:"En línea", warn:"En riesgo", crit:"Crítico"};
+
+const RISK_ICONS = {
+  operativo:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--az)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  comercial:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  regulatorio:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--r)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  tecnologico:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--v)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`
+};
+const RISK_BG = {operativo:["var(--azl)","var(--az)"], comercial:["var(--al)","var(--a)"], regulatorio:["var(--rl)","var(--r)"], tecnologico:["var(--vl)","var(--v)"]};
+const RISK_HEX = {operativo:"#1E88E5", comercial:"#FB8C00", regulatorio:"#EF5350", tecnologico:"#43A047"};
+
+const AICONS = {
+  "Punto Red":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="22"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></svg>`,
+  "Rappi":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
+  "PriceSmart":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+  "CAFAM":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  "Olímpica":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  "OXXO":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  "Farmatodo":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.69 3.37 2 2 0 0 1 3.69 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 5.5 5.5l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.27 15l.65.65a2 2 0 0 1 .08 1.27z"/></svg>`,
+  "INCOMM - POSA":`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"/><rect x="7" y="7" width="3" height="9"/><rect x="14" y="7" width="3" height="5"/></svg>`
+};
+
+const VEL_HTML = {
+  alta:`<span class="vel vup"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>Alta</span>`,
+  media:`<span class="vel vmid"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>Media</span>`,
+  baja:`<span class="vel vdn"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>Baja</span>`
+};
+
+function renderCards(list) {
+  const c = document.getElementById("cards");
+  c.innerHTML = "";
+  document.getElementById("cnt").textContent = list.length + " alianza" + (list.length !== 1 ? "s" : "");
+  list.forEach((a, i) => {
+    const circum = 2 * Math.PI * 24;
+    const dash = (a.pct / 100) * circum;
+    const steps = a.p.map((s, j) => `<div class="step${s ? " done" : ""}" title="${SL[j]}"></div>`).join("");
+    const obs = a.obs ? `<div class="ditem wide"><div class="dicon obs"><svg viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="dlbl">Observaciones</div><div class="obsbox">${a.obs}</div></div>` : "";
+    const el = document.createElement("div");
+    el.className = `acard ${a.st}`;
+    el.dataset.fase = a.fk;
+    el.dataset.st = a.st;
+    el.style.animationDelay = (i * 0.06) + "s";
+    el.innerHTML = `
+      <div class="amain" onclick="tog(${i})" style="position:relative;">
+        <div class="acell-name">
+          <div class="alogo ${a.st}">${AICONS[a.n] || `<span style="font-size:13px;font-weight:800;">${a.abbr}</span>`}</div>
+          <div>
+            <div class="aname">${a.n}</div>
+            <div class="afase">${a.fase}</div>
+            ${VEL_HTML[a.vel]}
+          </div>
+        </div>
+        <div class="swrap">
+          <div class="steps">${steps}</div>
+          <div class="slbls"><span class="slbl">Contexto</span><span class="slbl">NDA</span><span class="slbl">Go Live</span></div>
+        </div>
+        <div class="pct-cell">
+          <div class="pct-ring pct-ring-${a.st}">
+            <svg width="60" height="60" viewBox="0 0 60 60">
+              <circle class="pct-ring-bg" cx="30" cy="30" r="24"/>
+              <circle class="pct-ring-fill" cx="30" cy="30" r="24"
+                stroke-dasharray="${dash.toFixed(1)} ${circum.toFixed(1)}"
+                stroke-dashoffset="0" transform="rotate(-90 30 30)"/>
+            </svg>
+            <div class="pct-inner">${a.pct}%</div>
+          </div>
+        </div>
+        <div class="status-cell">
+          <span class="sbadge ${a.st}"><span class="sdot ${a.st}"></span>${SLB[a.st]}</span>
+          <div><span class="rtag ${a.riesgo}">${RISK_ICONS[a.riesgo]}${RL[a.riesgo]}</span></div>
+        </div>
+        <div class="hcol">
+          <div class="hbadge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--g400)" stroke-width="2.2" stroke-linecap="round" width="12" height="12"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="hname">${a.hito}</span>
+          </div>
+          <div class="hdate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--g400)" stroke-width="2.2" stroke-linecap="round" width="11" height="11"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            ${a.hfecha}
+          </div>
+        </div>
+        <div class="xarr" id="xarr${i}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--g500)" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="adetail" id="det${i}">
+        <div class="ditem">
+          <div class="dicon resp"><svg viewBox="0 0 24 24" fill="none" stroke="var(--az)" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="dlbl">Responsable</div>
+          <div class="dval">${a.resp}</div>
+        </div>
+        <div class="ditem">
+          <div class="dicon blk"><svg viewBox="0 0 24 24" fill="none" stroke="var(--r)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+          <div class="dlbl">Bloqueador principal</div>
+          <div class="dval">${a.blk}</div>
+        </div>
+        <div class="ditem">
+          <div class="dicon prox"><svg viewBox="0 0 24 24" fill="none" stroke="var(--v)" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+          <div class="dlbl">Próximo paso</div>
+          <div class="dval">${a.prox}</div>
+        </div>
+        ${obs}
+      </div>`;
+    c.appendChild(el);
+  });
+}
+
+function tog(i) {
+  document.getElementById("det" + i).classList.toggle("open");
+  document.getElementById("xarr" + i).classList.toggle("open");
+}
+
+function applyFilter(type, btn) {
+  document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  const cards = document.querySelectorAll(".acard");
+  cards.forEach(c => {
+    let show = true;
+    if (type === "crit") show = c.dataset.st === "crit";
+    else if (type === "warn") show = c.dataset.st === "warn" || c.dataset.st === "crit";
+    else if (type !== "all") show = c.dataset.fase === type;
+    c.style.display = show ? "" : "none";
+  });
+  const v = [...cards].filter(c => c.style.display !== "none").length;
+  document.getElementById("cnt").textContent = v + " alianza" + (v !== 1 ? "s" : "");
+}
+
+function renderRank() {
+  const s = [...D].sort((a, b) => b.pct - a.pct);
+  const mx = s[0].pct;
+  document.getElementById("rank").innerHTML = s.map((a, i) => `
+    <div class="rrow">
+      <div class="rn${i === 0 ? " top" : ""}">${i + 1}</div>
+      <div class="rname" title="${a.n}">${a.n}</div>
+      <div class="rbwrap"><div class="rbar ${a.st}" style="width:${Math.round(a.pct / mx * 100)}%"></div></div>
+      <div class="rpct">${a.pct}%</div>
+    </div>`).join("");
+}
+
+function renderRisks() {
+  const counts = {operativo:0, comercial:0, regulatorio:0, tecnologico:0};
+  D.forEach(a => { if (counts[a.riesgo] !== undefined) counts[a.riesgo]++; });
+  const mx = Math.max(...Object.values(counts));
+  document.getElementById("risks").innerHTML = Object.keys(counts).map(k => `
+    <div class="ritem">
+      <div class="ritem-icon" style="background:${RISK_BG[k][0]}">${RISK_ICONS[k]}</div>
+      <div class="rtype">${RL[k]}</div>
+      <div class="rcnt">${counts[k]}</div>
+      <div class="rmbar"><div class="rmfill" style="width:${Math.round(counts[k]/mx*100)}%;background:${RISK_HEX[k]}"></div></div>
+    </div>`).join("");
+}
+
+function renderPhases() {
+  const ph = {exploracion:0, negociacion:0, implementacion:0};
+  const lbl = {exploracion:"Exploración", negociacion:"Negociación", implementacion:"Implementación"};
+  const phIcons = {
+    exploracion:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--g500)" stroke-width="2.2" stroke-linecap="round" width="13" height="13"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+    negociacion:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--g500)" stroke-width="2.2" stroke-linecap="round" width="13" height="13"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    implementacion:`<svg viewBox="0 0 24 24" fill="none" stroke="var(--g500)" stroke-width="2.2" stroke-linecap="round" width="13" height="13"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`
+  };
+  D.forEach(a => { if (ph[a.fk] !== undefined) ph[a.fk]++; });
+  const mx = Math.max(...Object.values(ph));
+  document.getElementById("phases").innerHTML = Object.keys(ph).map(k => `
+    <div class="prow">
+      <div class="pico">${phIcons[k]}</div>
+      <div class="pname">${lbl[k]}</div>
+      <div class="pbwrap"><div class="pbar" style="width:${Math.round(ph[k]/mx*100)}%"></div></div>
+      <div class="pcnt">${ph[k]}</div>
+    </div>`).join("");
+}
+
+renderCards(D);
+renderRank();
+renderRisks();
+renderPhases();
+</script>
+</body>
+</html>
